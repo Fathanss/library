@@ -32,6 +32,10 @@ export default function BooksPage() {
   const [isOffcanvasOpen, setIsOffcanvasOpen] = useState<boolean>(false);
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [currentBookId, setCurrentBookId] = useState<string | null>(null);
+
+  const [loading, setLoading] = useState<boolean>(true);
+
+
   const [formData, setFormData] = useState<{
     full_name: string;
     description: string;
@@ -48,12 +52,15 @@ export default function BooksPage() {
 
   // Fetch both datasets concurrently
   useEffect(() => {
+    setLoading(true);
     Promise.all([bookService.getAll(), locationService.getAll()])
       .then(([booksData, locationsData]) => {
         setBooks(booksData);
         setLocations(locationsData);
+        setLoading(false);
       })
       .catch((err) => {
+        setLoading(false);
         Swal.fire({
           icon: "error",
           title: "Data Loading Error",
@@ -287,7 +294,7 @@ export default function BooksPage() {
               ) : (
                 <tr>
                   <td colSpan={6} className="py-8 text-center text-slate-400">
-                    No books found.
+                    {loading ? `Loading books...` : `No books found.`}
                   </td>
                 </tr>
               )}

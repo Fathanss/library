@@ -75,6 +75,7 @@ export default function BorrowersPage() {
   // Offcanvas state
   const [isOffcanvasOpen, setIsOffcanvasOpen] = useState<boolean>(false);
   const [isEditing, setIsEditing] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
   const [currentBorrowerId, setCurrentBorrowerId] = useState<string | null>(
     null,
   );
@@ -96,12 +97,15 @@ export default function BorrowersPage() {
   useEffect(() => { reloadApi() }, []);
   
   const reloadApi = async () => {
+    setLoading(true);
     Promise.all([borrowerService.getAll(), bookService.getAll()])
       .then(([borrowersData, booksData]) => {
         setBorrowers(borrowersData);
         setBooks(booksData);
+        setLoading(false);
       })
       .catch((error) => {
+        setLoading(false);
         Swal.fire({
           icon: "error",
           title: "Load Failed",
@@ -363,7 +367,7 @@ export default function BorrowersPage() {
               ) : (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-slate-400">
-                    No borrowers found.
+                   {loading ? `Loading borrowers...` : `No borrowers found.`}
                   </td>
                 </tr>
               )}

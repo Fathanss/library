@@ -23,6 +23,7 @@ export default function LocationsPage() {
   // Offcanvas state
   const [isOffcanvasOpen, setIsOffcanvasOpen] = useState<boolean>(false);
   const [isEditing, setIsEditing] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
   const [currentLocationId, setCurrentLocationId] = useState<string | null>(
     null,
   );
@@ -36,10 +37,12 @@ export default function LocationsPage() {
 
   // Initial load
   useEffect(() => {
+    setLoading(true);
     locationService
       .getAll()
       .then((data) => setLocations(data))
       .catch((err) => {
+        setLoading(false);
         Swal.fire({ icon: "error", title: "Error", text: err.message });
       });
   }, []);
@@ -237,7 +240,7 @@ export default function LocationsPage() {
               ) : (
                 <tr>
                   <td colSpan={3} className="py-8 text-center text-slate-400">
-                    No locations found.
+                   {loading ? "Loading locations..." : "No locations found."}
                   </td>
                 </tr>
               )}

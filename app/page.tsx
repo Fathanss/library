@@ -61,11 +61,11 @@ export default function Home() {
                 Coba Bebas Biaya <span className="text-lg">→</span>
               </a>
               <Link
-                href="/admin"
+                href="/cari_buku"
                 className="w-full sm:w-auto bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 font-medium px-6 py-3.5 rounded-full text-base transition-all flex items-center justify-center gap-2"
               >
-                <span className="text-xs text-[#157a6e]">▶</span> Lihat Tampilan Panel
-              </Link>
+                <span className="text-xs text-[#157a6e]">▶</span> Cari Buku
+              </Link> 
             </div>
 
             <div className="pt-8 flex items-center justify-center lg:justify-start gap-6 text-xs font-semibold text-zinc-500">
